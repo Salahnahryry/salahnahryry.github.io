@@ -7,7 +7,7 @@ await document.fonts.load('800 100px Anek', "Shreyash").catch(() => {});
 const INK = "#141214", RED = "#d3160f", RAG = ["", "#1d9a4b", "#8fae1b", "#f0a30a", "#ea6a12", "#d3160f"];
 let W, H, D, phone, N, box;
 let x, y, vx, vy, tx, ty, r, tr, col, on, seed;
-let scene = "name", word = "", noise = 1, labels = [], hits = [];
+let scene = "name", word = "", noise = 1, labels = [], hits = [], fig = "primes", number = "6174", here = $("#hello"), off = 0;
 
 function resize() {
   D = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; phone = W <= 820;
@@ -28,12 +28,13 @@ function resize() {
 const put = (i, X, Y, R, c = INK) => { tx[i] = X; ty[i] = Y; tr[i] = R; col[i] = c; on[i] = 1; };
 function spare(from) { for (let i = from; i < N; i++) { tr[i] = 0; on[i] = 0; tx[i] = box.l + seed[i] * box.w; ty[i] = box.t + ((seed[i] * 97) % 1) * box.h; } }
 
-function letters(lines, b) {
+function letters(lines, b, middle) {
   const c = document.createElement("canvas"), k = c.getContext("2d", { willReadFrequently: true });
   c.width = Math.max(1, b.w | 0); c.height = Math.max(1, b.h | 0);
   const font = s => { k.font = `800 ${s}px Anek, "Anek Deva", sans-serif`; k.fontStretch = "condensed"; };
   font(100);
   const widest = Math.max(...lines.map(t => k.measureText(t).width)), size = Math.min(c.width / widest * 97, c.height / lines.length * 1.06);
+  if (middle) b = { ...b, t: b.t + (b.h - size * .92 * lines.length) / 2 };
   font(size); k.textBaseline = "alphabetic";
   lines.forEach((t, i) => k.fillText(t, 0, size * .8 + i * size * .92));
   const px = k.getImageData(0, 0, c.width, c.height).data;
@@ -45,8 +46,10 @@ function letters(lines, b) {
 }
 
 const LAY = {
-  name() { const w = W - 2 * Math.max(20, Math.min(64, W * .04)); letters(phone ? ["Shrey", "ash", "Mun", "dhe"] : ["Shreyash", "Mundhe"], { l: (W - w) / 2, t: phone ? 74 : 70, w, h: H - (phone ? 290 : 210) }); },
-  word() { const l = Math.max(20, Math.min(64, W * .04)); letters([word || "say hi"], { l, t: 80, w: W - 2 * l, h: H * (phone ? .4 : .52) }); },
+  name() { const w = W - 2 * Math.max(20, Math.min(64, W * .04)); letters(["Shreyash", "Mundhe"], { l: (W - w) / 2, t: phone ? 90 : 70, w, h: H - (phone ? 300 : 210) }, phone); },
+  about() { FIG[fig](); },
+  kap() { letters([number], box, true); },
+  word() { const l = Math.max(20, Math.min(64, W * .04)); letters([word.trim() || "say hi"], { l, t: 80, w: W - 2 * l, h: H * (phone ? .4 : .52) }); },
   quakes() {
     const s = Math.min(box.w / 360, box.h / 150), L = box.l + (box.w - 360 * s) / 2, T = box.t + (box.h - 150 * s) / 2;
     data.quakes.forEach(([lon, lat, a, b], i) => {
@@ -91,11 +94,65 @@ const LAY = {
   },
   pid() { pidStep(); },
 };
+/* ---- pictures of things I like ---- */
+const caption = (a, b) => labels.push([a, box.l, box.t + box.h - 20, 700], [b, box.l, box.t + box.h + 3, 450]);
+const luck = Float32Array.from({ length: 6200 }, () => { let s = -6; for (let k = 0; k < 12; k++) s += Math.random(); return s; });
+const FIG = {
+  primes() {                                                    // Ulam's spiral: count outwards from the middle
+    const side = Math.floor(Math.sqrt(N)) - (Math.floor(Math.sqrt(N)) % 2 ? 0 : 1), n = side * side, h = box.h - 50, s = Math.min(box.w, h) / side;
+    const no = new Uint8Array(n + 1); no[1] = 1; for (let a = 2; a * a <= n; a++) if (!no[a]) for (let b = a * a; b <= n; b += a) no[b] = 1;
+    let X = 0, Y = 0, dx = 1, dy = 0, run = 1, left = 1, turns = 0;
+    for (let v = 1; v <= n; v++) {
+      put(v - 1, box.l + box.w / 2 + X * s, box.t + h / 2 + Y * s, s * (no[v] ? .13 : .47), INK);
+      X += dx; Y += dy; if (!--left) { [dx, dy] = [dy, -dx]; if (++turns % 2 === 0) run++; left = run; }
+    }
+    spare(n); caption("Every number, counted outwards in a spiral", "Big dots are primes. Why do they line up?");
+  },
+  rule() {                                                      // Rule 90: a cell is on when exactly one of the two above it is
+    const rows = phone ? 64 : 128, h = box.h - 50, s = Math.min(box.w / (2 * rows), h / rows); let row = [1], i = 0;
+    for (let q = 0; q < rows; q++) {
+      row.forEach((on, k) => { if (on) put(i++, box.l + box.w / 2 + (2 * k - q) * s, box.t + h - (rows - q - .5) * s, s * .86); });
+      row = Array.from({ length: q + 2 }, (_, k) => (row[k - 1] || 0) ^ (row[k] || 0));
+    }
+    spare(i); caption("One rule: a dot, if exactly one above it is a dot", "That's all it takes to get triangles inside triangles.");
+  },
+  bell() {
+    const bins = phone ? 25 : 33, w = box.w / bins, h = box.h - 50, count = new Array(bins).fill(0), at = [];
+    for (let i = 0; i < N; i++) { const b = Math.max(0, Math.min(bins - 1, Math.floor((luck[i] + 3.4) / 6.8 * bins))); at.push([b, count[b]++]); }
+    const most = Math.max(...count), cols = Math.max(2, Math.round(w * .9 / Math.sqrt(w * .9 * h / most))), s = Math.min(w * .9 / cols, h / Math.ceil(most / cols));
+    at.forEach(([b, q], i) => put(i, box.l + b * w + (q % cols + .5) * s, box.t + h - (Math.floor(q / cols) + .5) * s, s * .42));
+    caption(`${N.toLocaleString("en-IN")} random numbers`, "One is a guess. Together they always make this shape.");
+  },
+};
+document.querySelectorAll("[data-fig]").forEach(b => {
+  const show = () => { if (fig === b.dataset.fig) return; fig = b.dataset.fig; document.querySelectorAll("[data-fig]").forEach(o => o.setAttribute("aria-pressed", o === b)); if (scene === "about") go("about"); };
+  b.onclick = b.onfocus = show; b.onpointerenter = e => e.pointerType === "mouse" && show();
+});
+
+/* ---- Kaprekar: biggest minus smallest, again and again ---- */
+let walk;
+function road(n) { const out = []; while (n !== "6174") { const up = [...n].sort().join(""), down = [...up].reverse().join(""), d = String(down - up).padStart(4, "0"); out.push([down, up, d]); n = d; } return out; }
+function travel(e) {
+  e?.preventDefault(); clearTimeout(walk);
+  const v = $("#digits").value, list = $("#steps"); list.textContent = "";
+  const say = (t, strong) => { const li = document.createElement("li"); li.append(t); if (strong) { const b = document.createElement("b"); b.textContent = strong; li.append(b); } list.append(li); };
+  if (!/^\d{4}$/.test(v)) return say("Four digits, please.");
+  if (new Set(v).size === 1) return say("All the same digit gives 0. That's the one way out, so it's not allowed.");
+  const steps = road(v); let i = 0;
+  const show = n => { number = n; if (scene === "kap") { lay(); } };
+  if (!steps.length) { show(v); return say("You started there. ", "6174"); }
+  show(v);
+  const next = () => { const [a, b, d] = steps[i++]; say(`${a} − ${b} = `, d); show(d); if (i < steps.length) walk = setTimeout(next, still.matches ? 0 : 1700); };
+  walk = setTimeout(next, still.matches ? 0 : 900);
+}
+$("#four").onsubmit = travel;
+$("#digits").oninput = e => { e.target.value = e.target.value.replace(/\D/g, ""); if (e.target.value.length === 4) travel(); };
+
 function lay() { labels = []; hits = []; LAY[scene](); if (still.matches) { x.set(tx); y.set(ty); r.set(tr); noise = 0; } }
 
 /* ---- a real PID loop pushing a slow, slightly springy load ---- */
 const pid = { v: 0, s: 0, sum: 0, trace: new Array(360).fill(0), goal: new Array(360).fill(0), t: 0 }, knob = k => +$("#" + k).value;
-function pidStep() {
+function pidStep(warm) {
   for (let q = 0; q < 2; q++) {
     pid.t += 1 / 60;
     const goal = Math.floor(pid.t / 3) % 2 ? .22 : .78, err = goal - pid.v, dt = 1 / 60;
@@ -104,6 +161,7 @@ function pidStep() {
     pid.s += (push - 2 * pid.s) * dt; pid.v = Math.max(-.3, Math.min(1.3, pid.v + pid.s * dt));
     if (q) { pid.trace.push(pid.v); pid.trace.shift(); pid.goal.push(goal); pid.goal.shift(); }
   }
+  if (warm) return;
   const M = Math.floor(N * .62), n = pid.trace.length;
   for (let i = 0; i < N; i++) {
     const line = i < M, u = line ? i / M : (i - M) / (N - M), k = Math.min(n - 1, Math.floor(u * n)), v = line ? pid.trace[k] : pid.goal[k];
@@ -112,9 +170,12 @@ function pidStep() {
 }
 document.querySelectorAll(".knobs input").forEach(k => { const show = () => k.nextElementSibling.value = k.value; k.oninput = show; show(); });
 
+for (let k = 0; k < 420; k++) pidStep(true);                      // arrive with the wobble already on screen
+
 /* ---- noise comes from you ---- */
 let px = -1, py = -1, pt = 0;
 addEventListener("pointermove", e => {
+  off = here.getBoundingClientRect().top;
   const now = performance.now(), dt = Math.max(8, now - pt);
   if (px >= 0 && e.pointerType === "mouse" && scene !== "pid" && !still.matches) {
     const speed = Math.hypot(e.clientX - px, e.clientY - py) / dt;      // px per ms
@@ -124,7 +185,7 @@ addEventListener("pointermove", e => {
 }, { passive: true });
 function hover() {
   let best = null, near = 14;
-  if (noise < .1) for (const h of hits) { const d = Math.hypot(h[0] - px, h[1] - py); if (d < near) { near = d; best = h; } }
+  if (noise < .1) for (const h of hits) { const d = Math.hypot(h[0] - px, h[1] + off - py); if (d < near) { near = d; best = h; } }
   tip.hidden = !best;
   if (best) { tip.textContent = best[2]; tip.style.transform = `translate(${Math.min(px + 16, W - 210)}px,${py + 18}px)`; }
 }
@@ -135,26 +196,35 @@ addEventListener("pointerdown", e => {
 
 /* ---- type anywhere ---- */
 let back;
+const spell = t => {                                            // an empty word gives the name back
+  word = t; const end = here.id === "bye"; if (end) $("#word").value = t;
+  clearTimeout(back); go(t || end ? "word" : "name");
+  if (t && !end) back = setTimeout(() => spell(""), 9000);
+};
 addEventListener("keydown", e => {
-  if (e.target.matches("input") || e.ctrlKey || e.metaKey || e.altKey) return;
-  if (e.key === "Escape") { word = ""; return go(scene === "word" && !atEnd() ? "name" : scene); }
-  if (!/^[\p{L}\p{N}!?]$/u.test(e.key) || !["name", "word"].includes(scene)) return;
-  word = (scene === "word" ? word : "") .concat(e.key).slice(-12); go("word");
-  clearTimeout(back); back = setTimeout(() => { word = ""; $("#word").value = ""; go(atEnd() ? "word" : "name"); }, 5000);
+  if (e.target.matches("input") || e.ctrlKey || e.metaKey || e.altKey || !["name", "word"].includes(scene)) return;
+  if (e.key === "Escape" && word) return spell("");
+  if (e.key === "Backspace" && word) { e.preventDefault(); return spell(word.slice(0, -1)); }
+  if (e.key === " " && word && !e.target.matches("a,button")) { e.preventDefault(); return spell((word + " ").slice(0, 12)); }
+  if (/^[\p{L}\p{N}!?]$/u.test(e.key)) spell((word + e.key).slice(0, 12));
 });
-$("#word").oninput = e => { clearTimeout(back); word = e.target.value.trim(); lay(); };
-const atEnd = () => $("#bye").getBoundingClientRect().top < H / 2;
+$("#word").oninput = e => { word = e.target.value; lay(); };
+
+/* ---- mail: a computer may have no mail app, so open Gmail with my address filled in. Phones do have one. ---- */
+if (matchMedia("(hover:hover)").matches) document.querySelectorAll(".mailto").forEach(a => {
+  a.href = "https://mail.google.com/mail/?view=cm&fs=1&to=" + a.getAttribute("href").slice(7); a.target = "_blank"; a.rel = "noopener";
+});
 
 /* ---- say shh: sound stays in this tab ---- */
 let ear = null;
 $("#mic").onclick = async e => {
   const b = e.currentTarget;
-  if (ear) { ear.stream.getTracks().forEach(t => t.stop()); ear.ctx.close(); ear = null; b.textContent = "Shush it with your voice"; return; }
+  if (ear) { ear.stream.getTracks().forEach(t => t.stop()); ear.ctx.close(); ear = null; b.textContent = "shush it with your voice"; return; }
   try {
     const stream = await navigator.mediaDevices.getUserMedia({ audio: { noiseSuppression: false, autoGainControl: false } });
     const ctx = new AudioContext(), an = ctx.createAnalyser(); an.fftSize = 1024; ctx.createMediaStreamSource(stream).connect(an);
-    ear = { stream, ctx, an, bins: new Uint8Array(an.frequencyBinCount), calm: 0 }; b.textContent = "Say shhh. (Click to stop listening)";
-  } catch { b.textContent = "No microphone. Hold still instead."; }
+    ear = { stream, ctx, an, bins: new Uint8Array(an.frequencyBinCount), calm: 0 }; b.textContent = "say shhh (click to stop listening)";
+  } catch { b.textContent = "hold still, there's no microphone"; }
 };
 function listen() {
   ear.an.getByteFrequencyData(ear.bins);
@@ -170,11 +240,12 @@ function go(name) { scene = name; if (!still.matches && name !== "word") noise =
 function frame() {
   requestAnimationFrame(frame);
   if (document.hidden) return;
-  const q = rest.getBoundingClientRect(); if (q.top <= 0 && q.bottom >= H) return;   // nothing to see behind the pile
+  const q = rest.getBoundingClientRect(); if (q.top <= 0 && q.bottom >= H) return;   // nothing to see behind it
+  off = here.getBoundingClientRect().top;                                             // the picture belongs to its section and scrolls with it
   if (ear) listen(); else noise *= .965;
   if (noise < .004) noise = 0;
   if (scene === "pid" && !(still.matches && pid.t > 9)) pidStep();
-  g.setTransform(D, 0, 0, D, 0, 0); g.clearRect(0, 0, W, H);
+  g.setTransform(D, 0, 0, D, 0, 0); g.clearRect(0, 0, W, H); g.translate(0, off);
   const pull = .055 * (1 - noise) + .002, shake = noise * noise * 5.2, paths = new Map(), quick = scene === "pid" && noise < .05;
   for (let i = 0; i < N; i++) {
     if (still.matches || (quick && Math.abs(tx[i] - x[i]) < 3)) { x[i] = tx[i]; y[i] = ty[i]; vx[i] = vy[i] = 0; }
@@ -200,6 +271,13 @@ function frame() {
 const seen = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return;
   document.body.style.setProperty("--bg", e.target.dataset.bg);
+  if (here !== e.target) {
+    const jump = here.getBoundingClientRect().top - e.target.getBoundingClientRect().top;   // same spot on screen, new section
+    for (let i = 0; i < N; i++) y[i] += jump;
+    here = e.target; word = ""; clearTimeout(back); $("#word").value = "";
+    if (scene === "word") scene = "";
+    if (here.id === "kap" && !$("#steps").children.length) travel();
+  }
   if (scene !== e.target.dataset.scene) go(e.target.dataset.scene);
 }), { rootMargin: "-49% 0px -50% 0px" });
 resize(); addEventListener("resize", resize); still.addEventListener("change", lay);

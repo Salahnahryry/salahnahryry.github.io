@@ -4,43 +4,60 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>shreyhush</title>
-<meta name="description" content="Shreyash Mundhe. The world is noisy. Hold still.">
+<meta name="description" content="Shreyash Mundhe turns noisy data into something you can use. Pune, India.">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 <meta property="og:title" content="shreyhush">
-<meta property="og:description" content="The world is noisy. Hold still.">
+<meta property="og:description" content="Shreyash Mundhe turns noisy data into something you can use.">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Shreyash Mundhe","alternateName":"shreyhush","url":"https://sheyashhhh.github.io","affiliation":{"@type":"CollegeOrUniversity","name":"Vishwakarma Institute of Technology, Pune"}}</script>
 </head>
 <body>
 <canvas id="dots" aria-hidden="true"></canvas>
-<header class="top"><button type="button" id="mic">Shush it with your voice</button><nav><a href="#rest">Everything else</a></nav></header>
 <main>
 <section id="hello" data-scene="name" data-bg="#ff5226">
+  <nav class="top"><a href="#about">About</a><a href="#work">Work</a><a class="mailto" href="mailto:shreyash.mundhe03@gmail.com">Mail me</a></nav>
   <h1 class="sr">Shreyash Mundhe</h1>
-  <div><p>The world is noisy. Hold still and it starts to make sense.</p><p class="mouse">Shake the pointer to ruin it. Type any word. Or scroll.</p><p class="touch">Tap to ruin it. Or scroll.</p></div>
+  <div><p>The world is noisy. I turn the noise into something you can use.</p><p><span class="mouse">Shake the pointer to ruin my name, or type over it.</span><span class="touch">Tap to ruin my name.</span> Then <button type="button" id="mic">shush it with your voice</button>.</p></div>
 </section>
 
-<section data-scene="quakes" data-bg="#ffcf1f"><div>
+<section id="about" data-scene="about" data-bg="#d3ee4e"><div>
+  <h2>Hello, I'm Shreyash</h2>
+  <p>I love <button type="button" data-fig="primes" aria-pressed="true">maths</button>, and anything with <button type="button" data-fig="rule" aria-pressed="false">logic</button> in it. I spend both on <button type="button" data-fig="bell" aria-pressed="false">messy data</button>: finding out where it's wrong, building the pipes that keep it right, and working out what to do about what it says.</p>
+  <p>Away from the screen, I ran a ₹5,00,000 budget for our college productions and didn't go a rupee over. I've been Cultural Secretary at VIT Pune, and I speak Marathi, Hindi, English and a little Japanese.</p>
+  <h3>Right now</h3>
+  <ul><li>Data pipelines for eye surgery, at EasyIOL</li><li>An electronics degree at VIT Pune, done in 2027</li></ul>
+  <p>Want to talk, or build something? <a class="mailto" href="mailto:shreyash.mundhe03@gmail.com">Mail me</a>.</p>
+</div></section>
+
+<section id="kap" data-scene="kap" data-bg="#8fd3ff"><div>
+  <h2>Every road leads to 6174</h2>
+  <p>Pick four digits, not all the same. Make the biggest number you can with them, then the smallest, and subtract. Do it again with the answer.</p>
+  <p>You always land on 6174, in seven steps or fewer. D. R. Kaprekar found it. He was a schoolteacher in Devlali who had studied here in Pune.</p>
+  <form id="four"><label for="digits">Try to break it</label><input id="digits" inputmode="numeric" maxlength="4" autocomplete="off" value="2027"><button class="btn">Go</button></form>
+  <ol id="steps" aria-live="polite"></ol>
+</div></section>
+
+<section id="work" data-scene="quakes" data-bg="#ffcf1f"><div>
   <h2>The first number is a guess</h2>
   <p>On 29 July 2025 the ground moved off Kamchatka. Nineteen minutes later the world was told 8.0. It was 8.8, about sixteen times the energy.</p>
   <p>Catalogues quietly overwrite their mistakes. I collected every version of 1,612 big earthquakes and built a database that remembers what we believed, and when we believed it.</p>
   <p>Each dot is one of them, red if its magnitude moved by 0.3 or more. Nobody drew the edges of the plates. That's just where they happened.</p>
-  <p class="go"><a href="https://github.com/Sheyashhhh/first-guess">First Guess</a></p>
+  <p class="go"><a href="https://github.com/Sheyashhhh/first-guess">First Guess</a> <span>Python, SQL, DuckDB</span></p>
 </div></section>
 
 <section data-scene="kill" data-bg="#c8a8ff"><div>
   <h2>I crashed it thirty times</h2>
   <p>Wikipedia publishes every edit as it happens. I wrote a program to catch them all, then pulled its plug mid-sentence, thirty times in a row.</p>
   <p>Two common ways of saving your place lost 2,750 edits and repeated 18,500. Mine kept all 81,546, once each. An earlier version lost two, because events don't arrive in the order they happened.</p>
-  <p class="go"><a href="https://github.com/Sheyashhhh/kill-nine">Kill Nine</a></p>
+  <p class="go"><a href="https://github.com/Sheyashhhh/kill-nine">Kill Nine</a> <span>Python, SQLite, live streams</span></p>
 </div></section>
 
 <section data-scene="money" data-bg="#27c281"><div>
   <h2>Everyone gets paid on Thursday</h2>
   <p>A university in the Netherlands published the history of its travel claims. I timed 4,054 of them from the flight home to the money landing. The usual wait was 22 days.</p>
   <p>You'd blame the approvals. They were 15% of it. More than half was the traveller not filling in the form. A fifth was waiting for the payment run, and 99% of payments land on a Monday or a Thursday.</p>
-  <p class="go"><a href="https://github.com/Sheyashhhh/wheres-my-money">Where's My Money</a></p>
+  <p class="go"><a href="https://github.com/Sheyashhhh/wheres-my-money">Where's My Money</a> <span>SQL, Python, process mining</span></p>
 </div></section>
 
 <section data-scene="late" data-bg="#f1f1ef"><div>
@@ -48,42 +65,40 @@
   <p>Every year the UK gives its biggest public projects a traffic light. I lined up fourteen years of them and checked what happened next.</p>
   <p>The colour tells you almost nothing about whether the end date will move. Two thirds of the delays longer than a year were rated amber or better the year before.</p>
   <p>So ask what happened to everyone else. Among 232 projects tracked for three years or more, the typical end date had slipped by 1.2 years.</p>
-  <p class="go"><a href="https://github.com/Sheyashhhh/late-by-design">Late by Design</a></p>
+  <p class="go"><a href="https://github.com/Sheyashhhh/late-by-design">Late by Design</a> <span>Python, DuckDB, statistics</span></p>
 </div></section>
 
 <section data-scene="pid" data-bg="#ff9ccb"><div>
-  <h2>Go on, over-correct</h2>
-  <p>The line is trying to reach the target. Push too hard and it swings past. Too soft and it never arrives. I co-wrote a paper on doing this for blood pressure during dialysis, on a chip built for the job.</p>
+  <h2>Hold it steady</h2>
+  <p>During dialysis, blood pressure has to stay where it's put. I co-wrote a paper on a small chip that does nothing but watch it and correct it.</p>
+  <p>Here's that idea as a toy. The red line is where the pressure should be. The black line is chasing it. Can you make it land without wobbling?</p>
   <div class="knobs">
-    <label>How hard<input type="range" id="kp" min="0" max="40" step="0.5" value="26"><output for="kp"></output></label>
-    <label>How stubborn<input type="range" id="ki" min="0" max="30" step="0.5" value="3"><output for="ki"></output></label>
-    <label>How careful<input type="range" id="kd" min="0" max="12" step="0.25" value="1"><output for="kd"></output></label>
+    <label>Push<input type="range" id="kp" min="0" max="40" step="0.5" value="26"><output for="kp"></output></label>
+    <label>Memory<input type="range" id="ki" min="0" max="30" step="0.5" value="3"><output for="ki"></output></label>
+    <label>Brakes<input type="range" id="kd" min="0" max="12" step="0.25" value="1"><output for="kd"></output></label>
   </div>
-  <p class="go"><a href="research/">The paper</a></p>
+  <p class="go"><a href="research/">Read about the paper</a> <span>IEEE, 2026</span></p>
 </div></section>
 
-<section id="rest"><div>
+<section id="rest">
   <h2>Everything else</h2>
-  <ul id="pile">
-    <li class="lens"><svg viewBox="-100 -100 200 200" aria-hidden="true"><circle r="86" fill="#a9dcff"/><path d="M42.0 -72.7Q69.4 -82.7 96.5 -17.0M-42.0 72.7Q-69.4 82.7 -96.5 17.0" fill="none" stroke="#a9dcff" stroke-width="7" stroke-linecap="round"/><circle r="78" fill="none" stroke="#fff" stroke-width="3"/></svg><div><h3>Right now</h3><p>Building data pipelines at EasyIOL since November 2026. Finishing an electronics degree at VIT Pune in 2027.</p></div></li>
-    <li class="coin"><svg viewBox="-100 -100 200 200" aria-hidden="true"><circle r="99" fill="#f5a81c"/><circle r="92" fill="none" stroke="#141214" stroke-width="8" stroke-dasharray="2.4 4.02"/></svg><div><h3>Backstage</h3><p>I ran the money for our college productions: ₹5,00,000, and not one rupee over. I was Cultural Secretary, too.</p></div></li>
-    <li class="onion"><svg viewBox="-100 -100 200 200" aria-hidden="true"><circle r="99" fill="#8a45d6"/><circle r="94" fill="#e3d0ff"/><circle r="87" cx="1" fill="#a877e8"/><circle r="84" cx="1" fill="#d5baff"/></svg><div><h3><a href="https://github.com/Sheyashhhh/mandi-arbitrage-engine">Mandi Arbitrage Engine</a></h3><p>Onions cost more two states over. Is it worth the truck? 620,776 market prices, minus freight, fees and rot.</p></div></li>
-    <li class="bubble"><svg viewBox="-100 -100 200 200" aria-hidden="true"><path d="M40 78L76 84L80 40Z" fill="#27c281"/><circle r="93" fill="#27c281"/></svg><div><h3><a href="https://github.com/Sheyashhhh/Complaint-Cartography">Complaint Cartography</a></h3><p>42,858 reviews of delivery apps, in English and Hinglish, sorted into what to fix first.</p></div></li>
-    <li class="ab"><svg viewBox="-100 -100 200 200" aria-hidden="true"><path d="M0 -98A98 98 0 0 0 0 98Z" fill="#ff6a42"/><path d="M0 -98A98 98 0 0 1 0 98Z" fill="#f1f1ef"/></svg><div><h3><a href="https://github.com/Sheyashhhh/The-Experiment-Autopsy">The Experiment Autopsy</a></h3><p>Peek at a simulated A/B test every day and you crown a false winner 23% of the time.</p></div></li>
-    <li class="trap"><svg viewBox="-100 -100 200 200" aria-hidden="true"><circle r="99" fill="#f1f1ef"/><path d="M97.8 -15.5L83.0 0.0L97.8 15.5ZM97.2 18.9L78.0 28.4L86.6 48.0ZM84.9 51.0L63.6 53.4L64.9 74.7ZM62.3 76.9L41.5 71.9L35.5 92.4ZM32.2 93.6L14.4 81.7L1.7 99.0ZM-1.7 99.0L-14.4 81.7L-32.2 93.6ZM-35.5 92.4L-41.5 71.9L-62.3 76.9ZM-64.9 74.7L-63.6 53.4L-84.9 51.0ZM-86.6 48.0L-78.0 28.4L-97.2 18.9ZM-97.8 15.5L-83.0 0.0L-97.8 -15.5ZM-97.2 -18.9L-78.0 -28.4L-86.6 -48.0ZM-84.9 -51.0L-63.6 -53.4L-64.9 -74.7ZM-62.3 -76.9L-41.5 -71.9L-35.5 -92.4ZM-32.2 -93.6L-14.4 -81.7L-1.7 -99.0ZM1.7 -99.0L14.4 -81.7L32.2 -93.6ZM35.5 -92.4L41.5 -71.9L62.3 -76.9ZM64.9 -74.7L63.6 -53.4L84.9 -51.0ZM86.6 -48.0L78.0 -28.4L97.2 -18.9Z" fill="#d3160f"/></svg><div><h3><a href="https://github.com/Sheyashhhh/analyst-copilot-audit">Analyst's Copilot Audit</a></h3><p>A warehouse full of traps, built to catch an AI writing confident, wrong SQL.</p></div></li>
-    <li class="sun"><svg viewBox="-100 -100 200 200" aria-hidden="true"><circle r="83" fill="#ffcf1f"/><path d="M90.0 0.0L100.0 0.0M85.6 27.8L95.1 30.9M72.8 52.9L80.9 58.8M52.9 72.8L58.8 80.9M27.8 85.6L30.9 95.1M0.0 90.0L0.0 100.0M-27.8 85.6L-30.9 95.1M-52.9 72.8L-58.8 80.9M-72.8 52.9L-80.9 58.8M-85.6 27.8L-95.1 30.9M-90.0 0.0L-100.0 0.0M-85.6 -27.8L-95.1 -30.9M-72.8 -52.9L-80.9 -58.8M-52.9 -72.8L-58.8 -80.9M-27.8 -85.6L-30.9 -95.1M-0.0 -90.0L-0.0 -100.0M27.8 -85.6L30.9 -95.1M52.9 -72.8L58.8 -80.9M72.8 -52.9L80.9 -58.8M85.6 -27.8L95.1 -30.9" stroke="#ffcf1f" stroke-width="7" stroke-linecap="round"/></svg><div><h3><a href="https://github.com/Sheyashhhh/sukhega-kya">Sukhega Kya?</a></h3><p>Will your washing dry? A forecast for 24 cities, made for the monsoon.</p></div></li>
-    <li class="mouth"><svg viewBox="-100 -100 200 200" aria-hidden="true"><clipPath id="lips"><circle r="98"/></clipPath><g clip-path="url(#lips)"><circle r="98" fill="#8f0d22"/><path d="M-100 -100H100V-66Q0 -52 -100 -66Z" fill="#fff"/><path d="M-50 -100V-60M-17 -100V-57M17 -100V-57M50 -100V-60" stroke="#8f0d22" stroke-width="2.500"/><ellipse cy="62" rx="90" ry="104" fill="#ff9ccb"/></g></svg><div><h3>Speaks</h3><p>Marathi, Hindi, English, and a little Japanese.</p></div></li>
+  <ul>
+    <li style="background:#d3ee4e"><svg viewBox="-100 -100 200 200" aria-hidden="true"><circle r="99" fill="#8a45d6"/><circle r="94" fill="#e3d0ff"/><circle r="87" cx="1" fill="#a877e8"/><circle r="84" cx="1" fill="#d5baff"/></svg><h3><a href="https://github.com/Sheyashhhh/mandi-arbitrage-engine">Mandi Arbitrage Engine</a></h3><p>Onions cost more two states over. Is it worth the truck? 620,776 market prices, minus freight, fees and rot.</p></li>
+    <li style="background:#f1f1ef"><svg viewBox="-100 -100 200 200" aria-hidden="true"><path d="M40 78L76 84L80 40Z" fill="#27c281"/><circle r="93" fill="#27c281"/></svg><h3><a href="https://github.com/Sheyashhhh/Complaint-Cartography">Complaint Cartography</a></h3><p>42,858 reviews of delivery apps, in English and Hinglish, sorted into what to fix first.</p></li>
+    <li style="background:#ffcf1f"><svg viewBox="-100 -100 200 200" aria-hidden="true"><path d="M0 -98A98 98 0 0 0 0 98Z" fill="#ff6a42"/><path d="M0 -98A98 98 0 0 1 0 98Z" fill="#f1f1ef"/></svg><h3><a href="https://github.com/Sheyashhhh/The-Experiment-Autopsy">The Experiment Autopsy</a></h3><p>Peek at a simulated A/B test every day and you crown a false winner 23% of the time.</p></li>
+    <li style="background:#ff9ccb"><svg viewBox="-100 -100 200 200" aria-hidden="true"><circle r="99" fill="#f1f1ef"/><path d="M97.8 -15.5L83.0 0.0L97.8 15.5ZM97.2 18.9L78.0 28.4L86.6 48.0ZM84.9 51.0L63.6 53.4L64.9 74.7ZM62.3 76.9L41.5 71.9L35.5 92.4ZM32.2 93.6L14.4 81.7L1.7 99.0ZM-1.7 99.0L-14.4 81.7L-32.2 93.6ZM-35.5 92.4L-41.5 71.9L-62.3 76.9ZM-64.9 74.7L-63.6 53.4L-84.9 51.0ZM-86.6 48.0L-78.0 28.4L-97.2 18.9ZM-97.8 15.5L-83.0 0.0L-97.8 -15.5ZM-97.2 -18.9L-78.0 -28.4L-86.6 -48.0ZM-84.9 -51.0L-63.6 -53.4L-64.9 -74.7ZM-62.3 -76.9L-41.5 -71.9L-35.5 -92.4ZM-32.2 -93.6L-14.4 -81.7L-1.7 -99.0ZM1.7 -99.0L14.4 -81.7L32.2 -93.6ZM35.5 -92.4L41.5 -71.9L62.3 -76.9ZM64.9 -74.7L63.6 -53.4L84.9 -51.0ZM86.6 -48.0L78.0 -28.4L97.2 -18.9Z" fill="#d3160f"/></svg><h3><a href="https://github.com/Sheyashhhh/analyst-copilot-audit">Analyst's Copilot Audit</a></h3><p>A warehouse full of traps, built to catch an AI writing confident, wrong SQL.</p></li>
+    <li style="background:#8fd3ff"><svg viewBox="-100 -100 200 200" aria-hidden="true"><circle r="83" fill="#ffcf1f"/><path d="M90.0 0.0L100.0 0.0M85.6 27.8L95.1 30.9M72.8 52.9L80.9 58.8M52.9 72.8L58.8 80.9M27.8 85.6L30.9 95.1M0.0 90.0L0.0 100.0M-27.8 85.6L-30.9 95.1M-52.9 72.8L-58.8 80.9M-72.8 52.9L-80.9 58.8M-85.6 27.8L-95.1 30.9M-90.0 0.0L-100.0 0.0M-85.6 -27.8L-95.1 -30.9M-72.8 -52.9L-80.9 -58.8M-52.9 -72.8L-58.8 -80.9M-27.8 -85.6L-30.9 -95.1M-0.0 -90.0L-0.0 -100.0M27.8 -85.6L30.9 -95.1M52.9 -72.8L58.8 -80.9M72.8 -52.9L80.9 -58.8M85.6 -27.8L95.1 -30.9" stroke="#ffcf1f" stroke-width="7" stroke-linecap="round"/></svg><h3><a href="https://github.com/Sheyashhhh/sukhega-kya">Sukhega Kya?</a></h3><p>Will your washing dry? A forecast for 24 cities, made for the monsoon.</p></li>
   </ul>
-</div></section>
+</section>
 
 <section id="bye" data-scene="word" data-bg="#ff5226"><div>
   <p><label for="word">Make it say something: </label><input id="word" maxlength="12" autocomplete="off" spellcheck="false" placeholder="your name"></p>
-  <p><a class="mail" href="mailto:shreyash.mundhe03@gmail.com">shreyash.mundhe03<wbr>@gmail.com</a></p>
+  <p><a class="mail mailto" href="mailto:shreyash.mundhe03@gmail.com">Mail me</a></p>
+  <p>shreyash.mundhe03@gmail.com</p>
   <p><a href="https://github.com/Sheyashhhh">GitHub</a></p>
 </div></section>
 </main>
 <div id="tip" hidden></div>
 <script type="module" src="assets/hush.js"></script>
-<script type="module" src="assets/pile.js"></script>
 </body>
 </html>

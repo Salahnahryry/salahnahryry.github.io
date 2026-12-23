@@ -8,11 +8,13 @@ body{color:var(--ink);font:450 19px/1.45 Anek,"Anek Deva",sans-serif;background:
 a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:2px}
 a:hover{text-decoration-thickness:4px}
 :focus-visible{outline:3px solid var(--ink);outline-offset:4px}
-.top{position:fixed;z-index:3;inset:0 0 auto;display:flex;justify-content:space-between;gap:20px;padding:18px var(--gut);font-weight:650;pointer-events:none}
-.top>*{pointer-events:auto}
+.top{position:absolute;z-index:3;inset:0 0 auto;display:flex;gap:28px;padding:18px var(--gut);font-weight:650;pointer-events:auto}
 .top a{text-decoration:none}.top a:hover{text-decoration:underline}
-.top button{all:unset;cursor:pointer;font-weight:650;text-decoration:underline;text-underline-offset:.18em}
-.top button:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+#mic,[data-fig]{all:unset;cursor:pointer;font-weight:750;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.18em}
+#mic:hover{text-decoration-thickness:4px}
+[data-fig]{text-decoration:none;box-shadow:inset 0 -.12em var(--ink)}
+[data-fig]:hover,[data-fig][aria-pressed=true]{background:var(--ink);color:#d3ee4e;box-shadow:none;padding:.12em .28em 0;margin:0 -.1em}
+#mic:focus-visible,[data-fig]:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
 section{position:relative;z-index:1;min-height:100svh;padding:88px var(--gut) 60px;display:grid;align-content:center;scroll-snap-align:start;pointer-events:none}
 section>div{max-width:min(37vw,520px);pointer-events:auto}
 h1,h2{font-stretch:75%;font-weight:800;line-height:.92;letter-spacing:-.012em;text-wrap:balance}
@@ -27,22 +29,30 @@ p{margin-top:18px;text-wrap:pretty}
 .knobs label{display:grid;grid-template-columns:8.5em 1fr 2.6em;gap:12px;align-items:center;font-weight:650}
 .knobs input{accent-color:var(--ink);width:100%;height:28px;margin:0}
 .knobs output{font-variant-numeric:tabular-nums;text-align:right}
-#rest{align-content:start;background:var(--ink);color:#fff;padding:84px 0 40px;overflow:clip;pointer-events:auto}
-#rest>div{max-width:none}
-#rest h2{padding-inline:var(--gut)}
-#pile{list-style:none;padding:40px var(--gut) 0;display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
-#pile li{--r:140px;position:relative;width:calc(2*var(--r));height:calc(2*var(--r));display:grid;place-items:center;text-align:center;color:var(--ink);font-size:max(15px,calc(var(--r)*.112));line-height:1.22;border-radius:50%}
-#pile svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-#pile li>div{position:relative;width:72%}
-#pile h3{font-stretch:75%;font-weight:800;font-size:1.65em;line-height:.95;text-wrap:balance}
-#pile p{margin-top:.4em;font-weight:550;text-wrap:balance}
-#pile .mouth>div{top:9%}
-#pile.live{display:block;position:absolute;inset:0;padding:0}
-#pile.live li{position:absolute;left:0;top:0;will-change:transform;user-select:none;-webkit-user-select:none;cursor:grab;touch-action:pan-y}
-#pile.live li.held{cursor:grabbing;z-index:2}
-.top{transition:opacity .2s,visibility .2s}.top.away{opacity:0;visibility:hidden}
+.go span{font-weight:450;margin-left:.7em}
+#about h3{margin-top:30px;font-size:26px;font-stretch:80%;font-weight:750;line-height:1.1}
+#about ul{margin:8px 0 0;padding:0;list-style:none}
+#about li{padding:3px 0}
+#four{display:flex;flex-wrap:wrap;align-items:end;gap:10px 14px;margin-top:26px;font-weight:650}
+#four label{flex-basis:100%}
+#digits{font:800 44px/1 Anek,sans-serif;font-stretch:75%;letter-spacing:.06em;width:3.1em;padding:8px 12px 2px;border:3px solid var(--ink);border-radius:0;background:#fff;color:var(--ink)}
+#four .btn{align-self:stretch;font-size:22px}
+#steps{list-style:none;padding:0;margin-top:16px;min-height:9.8em;line-height:1.4;font-variant-numeric:tabular-nums}
+#steps b{font-weight:800}
+#rest{align-content:start;background:var(--ink);padding:clamp(72px,9vw,120px) 0 0;min-height:auto;pointer-events:auto}
+#rest h2{color:#fff;padding:0 var(--gut) 40px}
+#rest ul{list-style:none;padding:0}
+#rest li{position:relative;display:grid;grid-template-columns:104px minmax(0,1fr) minmax(0,1.1fr);gap:8px clamp(20px,3vw,48px);align-items:center;padding:20px var(--gut)}
+#rest svg{width:104px;height:104px;overflow:visible;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+#rest li:hover svg{transform:rotate(200deg)}
+#rest h3{font-stretch:75%;font-weight:800;font-size:clamp(29px,3.4vw,54px);line-height:.95;text-wrap:balance}
+#rest h3 a{text-decoration:none}#rest h3 a::after{content:"";position:absolute;inset:0}
+#rest li:hover a{text-decoration:underline;text-decoration-thickness:4px}
+#rest li:focus-within{outline:4px solid #fff;outline-offset:-8px}
+#rest li p{margin:0;max-width:44ch;font-size:clamp(18px,1.5vw,21px)}
+@media (prefers-reduced-motion:reduce){#rest svg{transition:none}}
 #bye>div{max-width:min(90vw,700px)}
-#bye .mail{font-stretch:75%;font-weight:800;font-size:clamp(27px,4.4vw,66px);line-height:1;overflow-wrap:anywhere}
+#bye .mail{display:inline-block;overflow:clip;overflow-clip-margin:12px;margin-top:22px;font-stretch:75%;font-weight:800;font-size:clamp(64px,10vw,150px);line-height:.95;text-decoration-thickness:.06em;text-underline-offset:.1em}
 #bye{align-content:end}
 #word{font:inherit;font-weight:650;color:inherit;background:none;border:0;border-bottom:3px solid var(--ink);border-radius:0;padding:4px 0;width:11em}
 #tip{position:fixed;z-index:4;left:0;top:0;background:var(--ink);color:#fff;padding:9px 13px 7px;font-weight:600;font-size:17px;line-height:1.25;pointer-events:none;max-width:260px}
@@ -53,12 +63,19 @@ p{margin-top:18px;text-wrap:pretty}
 pre{background:var(--ink);color:#fff;padding:20px 22px;overflow:auto;font:15px/1.5 Consolas,Menlo,monospace;margin:18px 0}
 .btn{font:inherit;font-weight:700;background:var(--ink);color:#fff;border:0;padding:12px 20px 10px;cursor:pointer}
 .touch{display:none}
-@media (hover:none){.mouse{display:none}.touch{display:block}}
+@media (hover:none){.mouse{display:none}.touch{display:inline}}
 #word::placeholder{color:var(--ink);opacity:.6}
 @media (max-width:820px){
  p{margin-top:12px}
  body{font-size:18px}
- section{align-content:end;padding-bottom:36px}
+ html{scroll-snap-type:none}
+ section{align-content:start;padding:calc(33svh + 110px) var(--gut) 44px}
+ #hello{align-content:end;padding-top:0}
+ #bye{align-content:end}
+ .go span{display:block;margin:4px 0 0}
+ #rest li{grid-template-columns:72px 1fr;padding-block:24px}
+ #rest svg{width:72px;height:72px;grid-row:span 2}
+ #rest li h3{align-self:end}
+ #rest li p{grid-column:2;align-self:start}
  section>div,#bye>div{max-width:none}
- .top nav{display:none}
 }
