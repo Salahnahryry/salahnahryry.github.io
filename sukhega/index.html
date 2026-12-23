@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sukhega Kya? Will your washing dry</title>
+<meta name="description" content="Pick a city and find out whether your washing will dry, from the live forecast and a physics model of wet cotton.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="app.css">
+<meta property="og:title" content="Sukhega Kya? (Will it dry?)">
+<meta property="og:description" content="The washing forecast India's weather apps forgot.">
+</head>
+<body>
+<header class="bar" style="background:var(--green)"><a href="../">shreyhush</a><nav aria-label="Main"><a href="#found">Findings</a><a href="#built">How it's built</a><a href="#decided">Product decisions</a></nav></header>
+<main>
+<section class="stock green app">
+  <div class="controls">
+    <h1 lang="hi">सूखेगा क्या?</h1>
+    <p class="lede">Will it dry? Tell me where it is hanging.</p>
+    <div><label for="city">City</label><select id="city"></select>
+      <button class="link" type="button" id="here">Use my location</button><p id="here-note" aria-live="polite" style="font-size:16px"></p></div>
+    <fieldset><legend>Where does it hang?</legend><div class="seg">
+      <label><input type="radio" name="setup" value="line" checked><span>Open line</span></label>
+      <label><input type="radio" name="setup" value="balcony"><span>Balcony</span></label>
+      <label><input type="radio" name="setup" value="indoors"><span>Indoors</span></label></div></fieldset>
+    <fieldset><legend>What is it?</legend><div class="seg">
+      <label><input type="radio" name="load" value="tshirt" checked><span>T-shirt</span></label>
+      <label><input type="radio" name="load" value="towel"><span>Towel</span></label>
+      <label><input type="radio" name="load" value="jeans"><span>Jeans</span></label></div></fieldset>
+  </div>
+  <div class="answer" id="answer">
+    <p class="verdict" id="verdict" lang="hi" aria-hidden="true">…</p>
+    <p class="lede" id="words" aria-live="polite"></p>
+    <h2>Hours to dry, by when you hang it</h2>
+    <p class="sub">Next 24 hours. Press a bar to try that slot. Striped means still damp after two days.</p>
+    <div class="bars" id="bars" role="group" aria-label="Hanging time"></div><div class="ticks" id="ticks" aria-hidden="true"></div>
+    <h2>Water left in the cloth</h2>
+    <p class="sub" id="read"></p>
+    <svg class="curve" id="curve" viewBox="0 0 760 230" role="img" aria-label="Water left in the cloth over the next 48 hours"></svg>
+  </div>
+</section>
+
+<section class="stock paper" id="found">
+  <h2>Get it off the open line</h2>
+  <div class="body">
+    <p class="lede" style="max-width:52ch">In July, a T-shirt hung at 8 am on an open line in Pune was dry by 7 pm on 40% of days. On a covered balcony it was 87%. In Mumbai, 28% against 64%.</p>
+    <p>The open line has more sun and wind, and it still loses, because each passing shower puts the water back. The table shows the share of days a wash hung at 8 am dried by 7 pm, 2021 to 2025. Darker means wetter.</p>
+  </div>
+  <fieldset class="toggle"><legend class="sub" style="font-weight:700;margin-bottom:6px">Hanging place</legend><div class="seg">
+    <label><input type="radio" name="heat" value="line" checked><span>Open line</span></label>
+    <label><input type="radio" name="heat" value="balcony"><span>Balcony</span></label>
+    <label><input type="radio" name="heat" value="indoors"><span>Indoors</span></label></div></fieldset>
+  <div class="scroll" tabindex="0" role="region" aria-label="Drying days by city and month, percent"><table class="heat" id="heat"></table></div>
+</section>
+
+<section class="stock yellow">
+  <h2>How many shirts do you own?</h2>
+  <div class="body"><p class="lede" style="max-width:52ch">On an open line in Mahabaleshwar, 87 mornings in a row in 2025 would have left you with wet clothes at 7 pm.</p>
+  <p>These are the longest runs of non-drying days in each city, open line, 2021 to 2025. Read them as a packing list.</p></div>
+  <ul class="runs" id="runs"></ul>
+</section>
+
+<section class="stock paper">
+  <h2>“No rain” is the wrong question</h2>
+  <div class="body">
+    <p class="lede" style="max-width:52ch">Most of us check for rain and decide. In the 2025 monsoon that habit was right 65% of the time and talked you out of nearly half the good drying days.</p>
+    <p>I replayed 2,928 city-mornings from June to September 2025, using only the forecast available the day before. Open line, T-shirt, 8 am.</p>
+  </div>
+  <div class="scroll" tabindex="0" role="region" aria-label="Forecast test results"><table class="data" id="backtest"><thead><tr><th scope="col">How you decide</th><th scope="col">Right</th><th scope="col">Said yes, stayed wet</th><th scope="col">Good days missed</th></tr></thead><tbody></tbody></table></div>
+  <div class="body">
+    <p>The raw physics ran damp and lost to “same as yesterday”. So I fitted a correction on 2024 forecasts and scored it once on 2025. It now beats yesterday by 2.4 points (95% interval 0.5 to 4.3) and the rain habit by 14.6 (12.2 to 17.1).</p>
+    <p>The rain habit still wins on one thing. When it says yes, it is wrong least often, because it so rarely says yes.</p>
+    <p>The live answer at the top uses the uncorrected physics. The correction covers one case so far: T-shirts hung at 8 am in these 24 cities.</p>
+  </div>
+</section>
+
+<section class="stock green" id="built">
+  <h2>How it's built</h2>
+  <ol class="stage" style="list-style:none">
+    <li><b>Pull</b><p>1,462,056 hourly rows from Open-Meteo: what the weather was, and what the forecast had said a day earlier. Requests share one rate budget, and a finished file is never fetched twice.</p></li>
+    <li><b>Refuse bad data</b><p>Six contract checks run before anything is published. They caught 10,776 empty hours in the 2024 forecasts and stopped the build. The archive simply starts on 19 January, so staging now trims that lead-in and nothing else.</p></li>
+    <li><b>Simulate</b><p>4,379,400 loads of washing, one for every hour, city and hanging place. The energy balance is Penman's evaporation equation from 1948. Cotton then stops drying at the moisture the air allows, which is why nothing dries on a 95% humidity day.</p></li>
+    <li><b>Model in SQL</b><p>DuckDB, in staging, fact and mart layers. Wet runs are a gaps-and-islands query. The whole build takes 16 seconds on a laptop.</p></li>
+    <li><b>Test</b><p>The model is written twice, in Python for the study and JavaScript for this page. A test hangs 2,700 random loads in both and fails if any answer differs.</p></li>
+    <li><b>Serve</b><p>This page has no server. Your browser fetches the forecast and runs the physics itself, so it costs nothing to keep running.</p></li>
+  </ol>
+</section>
+
+<section class="stock paper" id="decided">
+  <h2>What I decided, and what I don't know</h2>
+  <div class="two">
+    <div><h3>One word first</h3><p>The user is standing there with a wet bucket. The answer is a yes or a no in Hindi, and the charts sit below it for anyone who wants to argue.</p></div>
+    <div><h3>Left out on purpose</h3><p>Accounts, notifications and an app to install. None of them help until people trust the first answer.</p></div>
+    <div><h3>Not checked against a real shirt</h3><p>“Actual” here means the model run on recorded weather. Next is a kitchen scale: weigh a wet T-shirt every 30 minutes on ten days and compare the curve. Until then, trust the ranking of cities and places more than the exact hours.</p></div>
+    <div><h3>How much my guesses matter</h3><p>I moved seven assumptions well past where I believe them. The July average across cities swung between 47% and 65%, from 57%. The order of the cities hardly moved (rank correlation 0.98 or higher).</p></div>
+  </div>
+  <p class="note" style="margin-top:40px">Weather data by <a href="https://open-meteo.com/">Open-Meteo</a>, CC BY 4.0. Past weather is ERA5 from Copernicus, on a grid of about 25 km, so it blurs steep places like the Ghats.</p>
+</section>
+</main>
+<footer id="contact"><a class="mail" href="mailto:shreyash.mundhe03@gmail.com">shreyash.mundhe03<wbr>@gmail.com</a><ul><li><a href="../">More of my work</a></li><li><a href="https://github.com/Sheyashhhh">GitHub</a></li></ul></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "gamma_kpa_per_k": 0.066,
+  "latent_wh_per_g": 0.678,
+  "h_still": 3.5,
+  "h_wind": 3.8,
+  "exposed_sides": 0.8,
+  "critical_moisture": 0.30,
+  "dry_at": 0.12,
+  "max_moisture": 1.0,
+  "rain_capture": 0.5,
+  "substeps": 12,
+  "horizon_h": 48,
+  "regain_rh": [0, 20, 40, 60, 80, 90, 95, 100],
+  "regain_x": [0, 0.03, 0.05, 0.07, 0.105, 0.14, 0.17, 0.24],
+  "setups": {
+    "line":    {"sun": 0.16, "wind": 0.50, "min_wind": 0.15, "rain": 1},
+    "balcony": {"sun": 0.05, "wind": 0.25, "min_wind": 0.15, "rain": 0},
+    "indoors": {"sun": 0.0,  "wind": 0.0,  "min_wind": 0.15, "rain": 0}
+  },
+  "loads": {
+    "tshirt": {"gsm": 180, "x0": 0.60},
+    "towel":  {"gsm": 450, "x0": 0.65},
+    "jeans":  {"gsm": 420, "x0": 0.65}
+  }
+}

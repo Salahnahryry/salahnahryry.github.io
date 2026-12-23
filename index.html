@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shreyash Mundhe: data analyst, data engineer, product</title>
+<meta name="description" content="Shreyash Mundhe builds data pipelines, works out what the numbers mean, and turns the answer into something people use. Based in Maharashtra, India.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<meta property="og:title" content="Shreyash Mundhe">
+<meta property="og:description" content="Data analyst, data engineer, product. Punch a ticket.">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Shreyash Mundhe","alternateName":"shreyhush","jobTitle":"Data Analyst Intern","affiliation":{"@type":"CollegeOrUniversity","name":"Vishwakarma Institute of Technology, Pune"},"knowsAbout":["Data analysis","Data engineering","Product management"]}</script>
+</head>
+<body data-as="analyst">
+<header class="bar"><a href="./">shreyhush</a><nav aria-label="Main"><a href="#work">Work</a><a href="research/">Research</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
+<main>
+<section class="stock pink hero">
+  <div>
+    <h1><span>Shreyash</span> <span>Mundhe</span></h1>
+    <p class="lede">I build the pipeline, find out what the data says, then argue about what we should make with it.</p>
+  </div>
+  <div class="ticket" role="group" aria-label="Punch the role you are hiring for">
+    <div class="t-head"><b lang="mr">श्रेयश</b><span id="issued"></span></div>
+    <div class="t-body">
+      <div class="nums months" id="months" aria-hidden="true"></div>
+      <div class="stages">
+        <p>Who are you looking for? Punch one and the page changes to suit.</p>
+        <button type="button" data-set="analyst" aria-pressed="true"><span><b>Analyst</b><small>What does it say, and can we trust it?</small></span><u></u></button>
+        <button type="button" data-set="engineer" aria-pressed="false"><span><b>Engineer</b><small>Will it still run on Monday?</small></span><u></u></button>
+        <button type="button" data-set="product" aria-pressed="false"><span><b>Product</b><small>Who needs this, and what do we cut?</small></span><u></u></button>
+      </div>
+      <div class="nums days" id="days" aria-hidden="true"></div>
+    </div>
+    <div class="t-foot"><span>Pune</span><span>Valid today</span></div>
+  </div>
+</section>
+
+<section class="stock yellow" id="work">
+  <div class="split">
+    <h2 class="big-deva" lang="hi">सूखेगा क्या?</h2>
+    <div>
+      <h3>Will it dry?</h3>
+      <p style="margin-top:10px">Every monsoon, millions of households hang out washing and guess. Weather apps tell you about rain. Nobody tells you about the shirt. So I built the thing that does.</p>
+    </div>
+  </div>
+  <ul class="line" id="line" aria-label="Will a T-shirt dry, by city"></ul>
+  <p class="note" id="line-note" aria-live="polite">Asking the sky.</p>
+  <button class="when" type="button" id="when" hidden></button>
+  <div class="split" style="align-items:start;margin-top:clamp(28px,4vw,52px)">
+    <div><p data-lens="analyst">In July, an 8 am wash in Pune dried by evening on 40% of days on an open line and 87% on a covered balcony. Tested on 2025 forecasts, my model beat the “no rain, so hang it” habit by 14.6 points.</p>
+      <p data-lens="engineer">1.46 million weather hours in, 4.38 million simulated loads out, in 16 seconds on a laptop. Six data checks can stop the build, and one of them did. The page itself needs no server.</p>
+      <p data-lens="product">The user has a wet bucket in hand, so the answer is one word. I left out accounts, alerts and an app, and wrote down what would prove me wrong: a T-shirt on a kitchen scale.</p></div>
+    <div><a class="go" href="sukhega/">Check your own washing</a></div>
+  </div>
+</section>
+
+<section class="stock green">
+  <h2>Other things I took apart</h2>
+  <p class="reading" id="reading"></p>
+  <ul class="rows">
+    <li><div><h3>Mandi Arbitrage Engine</h3><p>When is the price gap between two crop markets wider than the cost of the truck?</p></div>
+      <div>
+        <p data-lens="analyst">Most price-gap dashboards stop at the gap. This one takes off freight, fees, spoilage and days on the road, then uses cointegration to separate a standing opportunity from a one-day shock.</p>
+        <p data-lens="engineer">620,776 government price records from 3,410 markets, cleaned by 14 numbered rules. Every repair keeps its raw value, a flag and a confidence grade, so no fix is invisible.</p>
+        <p data-lens="product">Built for a trader or a farmers' group choosing where to send a truck today. The output is a route and a trigger price, because that is the decision they make.</p>
+        <p class="status">Covers 357 days of prices. Freight costs are still illustrative, so it publishes no profit claims yet.</p>
+        <a href="https://github.com/Sheyashhhh/mandi-arbitrage-engine">Code on GitHub</a></div></li>
+    <li><div><h3>Complaint Cartography</h3><p>What do people hate about delivery apps, and which release made it worse?</p></div>
+      <div>
+        <p data-lens="analyst">Weekly complaint rates for Swiggy, Zomato, Blinkit, Zepto and BigBasket, searched for sudden shifts. Permutation tests and false-discovery control stop it from seeing a crisis in every wobble.</p>
+        <p data-lens="engineer">62,980 Play Store reviews pulled, 42,858 kept after cleaning and deduplication. Handles English and Hinglish, then runs embeddings, clustering and drift audits as separate stages.</p>
+        <p data-lens="product">Complaints become a RICE-ranked roadmap, with a sensitivity check showing which priorities survive if my effort guesses are wrong.</p>
+        <p class="status">Topic labels are marked unvalidated until a hand-labelled sample has been scored.</p>
+        <a href="https://github.com/Sheyashhhh/Complaint-Cartography">Code on GitHub</a></div></li>
+    <li><div><h3>The Experiment Autopsy</h3><p>How often does an A/B test crown the wrong winner?</p></div>
+      <div>
+        <p data-lens="analyst">Checking p-values every day pushed false positives to 23.0%, against 5.3% when you wait for the end. CUPED cut variance by 34.5%.</p>
+        <p data-lens="engineer">A reproducible Python framework that simulates a whole testing programme with known truth, so each diagnostic can be marked right or wrong.</p>
+        <p data-lens="product">Ends in a one-page memo for a VP: which wins to believe, which to rerun, and what peeking costs.</p>
+        <p class="status">Simulated data by design. The novelty check caught only 8.3% of cases, and the report says so.</p>
+        <a href="https://github.com/Sheyashhhh/The-Experiment-Autopsy">Code on GitHub</a></div></li>
+    <li><div><h3>Analyst's Copilot Audit</h3><p>Can you let an AI write SQL against your warehouse?</p></div>
+      <div>
+        <p data-lens="analyst">80 business questions plus a 16-question holdout, each with an agreed right answer. It grades the result, never the wording of the query.</p>
+        <p data-lens="engineer">A DuckDB star schema on about 100,000 real orders, seeded with traps: soft deletes, mixed time zones, join fan-out. Queries are parsed, sandboxed and time-limited.</p>
+        <p data-lens="product">Its output is a policy: which questions can be automated, which need a person, and which should be blocked.</p>
+        <p class="status">The test harness is finished. The live model benchmark has not been run yet.</p>
+        <a href="https://github.com/Sheyashhhh/analyst-copilot-audit">Code on GitHub</a></div></li>
+  </ul>
+</section>
+
+<section class="stock paper" id="research">
+  <h2>Published</h2>
+  <p class="cite">A Low-Latency FPGA PID Controller for Mean Arterial Pressure Regulation in Hemodialysis: Digital Twin Validation</p>
+  <p style="margin-top:20px">Vaishali Jabade, <b>Shreyash Mundhe</b>, Harsh Mugalikar and Shravan Malwade. IEEE CCGE, 2026.</p>
+  <a class="go" href="research/">Read and cite</a>
+</section>
+
+<section class="stock yellow" id="about">
+  <h2>The person holding the ticket</h2>
+  <div class="cv">
+    <div><h3>Now: EasyIOL</h3><p>Data analyst intern since November 2026. I build pipelines and backend scripts in Python, Postgres and MongoDB, write the quality checks that guard them, and test forecasting models.</p></div>
+    <div><h3>Studying: VIT Pune</h3><p>B.Tech in Electronics and Telecommunication, 2023 to 2027, CGPA 8.33. Circuits taught me to distrust a clean signal.</p></div>
+    <div><h3>Off the clock: the stage</h3><p>Cultural Secretary on the student council. I also ran finance and operations for our cultural productions: ₹5,00,000 and not one rupee over.</p></div>
+    <div><h3>Also</h3><p>Finalist at IIMS Pune's Drishtikon 2025 case conference. IBM Data Science certificate. English, Hindi and Marathi, plus enough Japanese to be polite.</p></div>
+  </div>
+</section>
+</main>
+<footer id="contact">
+  <a class="mail" href="mailto:shreyash.mundhe03@gmail.com">shreyash.mundhe03<wbr>@gmail.com</a>
+  <ul><li><a href="https://github.com/Sheyashhhh">GitHub</a></li><li><a href="research/">Research</a></li></ul>
+</footer>
+<script type="module" src="assets/home.js"></script>
+</body>
+</html>
