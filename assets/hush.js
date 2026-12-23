@@ -5,12 +5,13 @@ const data = await fetch("data.json").then(r => r.json());
 await document.fonts.load('800 100px Anek', "Shreyash").catch(() => {});
 
 const INK = "#141214", RED = "#d3160f", RAG = ["", "#1d9a4b", "#8fae1b", "#f0a30a", "#ea6a12", "#d3160f"];
-let W, H, D, phone, N, box;
+const upright = matchMedia("(max-width:600px), (max-width:1100px) and (orientation:portrait)");   // same test as the stylesheet: picture above the words
+let W, H, D, phone, tall, N, box;
 let x, y, vx, vy, tx, ty, r, tr, col, on, seed;
 let scene = "name", word = "", noise = 1, labels = [], hits = [], fig = "primes", number = "6174", here = $("#hello"), off = 0;
 
 function resize() {
-  D = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; phone = W <= 820;
+  D = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; phone = upright.matches; tall = phone && W >= 600 && H >= 900;
   cv.width = W * D; cv.height = H * D;
   const n = phone ? 4200 : 6200;
   if (n !== N) {
@@ -20,7 +21,8 @@ function resize() {
     for (let i = 0; i < N; i++) { x[i] = Math.random() * W; y[i] = Math.random() * H; seed[i] = Math.random(); r[i] = 2; }
   }
   // Where the picture lives: right of the text, or above it on a phone.
-  box = phone ? { l: 22, t: 70, w: W - 44, h: H * .33 } : { l: W * .47, t: H * .14, w: W * .49, h: H * .72 };
+  const gut = Math.max(20, Math.min(64, W * .04));
+  box = phone ? { l: gut, t: 70, w: W - 2 * gut, h: H * (tall ? .45 : .33) } : { l: W * .47, t: H * .14, w: W * .49, h: H * .72 };
   lay();
 }
 
@@ -45,13 +47,15 @@ function letters(lines, b, middle) {
   spare(i);
 }
 
+const words = () => here.querySelector("div").getBoundingClientRect().top - here.getBoundingClientRect().top;   // where this section's text starts
 const LAY = {
-  name() { const w = W - 2 * Math.max(20, Math.min(64, W * .04)); letters(["Shreyash", "Mundhe"], { l: (W - w) / 2, t: phone ? 90 : 70, w, h: H - (phone ? 300 : 210) }, phone); },
+  name() { const w = W - 2 * Math.max(20, Math.min(64, W * .04)), t = H < 480 ? 52 : phone ? 90 : 70; letters(["Shreyash", "Mundhe"], { l: (W - w) / 2, t, w, h: Math.max(60, words() - t - 28) }, phone); },
   about() { FIG[fig](); },
   kap() { letters([number], box, true); },
   word() {                                                      // fill the space above the text, tails of y and g included
-    const l = Math.max(20, Math.min(64, W * .04)), t = 80, floor = here.querySelector("div").getBoundingClientRect().top - here.getBoundingClientRect().top;
-    letters([word.trim() || "say hi"], { l, t, w: W - 2 * l, h: Math.max(60, Math.min(H * .52, (floor - t - 24) / 1.14)) });
+    const l = Math.max(20, Math.min(64, W * .04)), t = H < 480 ? 56 : 80, h = Math.min(H * .52, (words() - t - 24) / 1.14), say = [word.trim() || "say hi"];
+    if (h < 60 && !phone) letters(say, { l: W * .54, t, w: W * .42, h: H * .55 });   // no room above: go beside it
+    else letters(say, { l, t, w: W - 2 * l, h: Math.max(60, h) });
   },
   quakes() {
     const s = Math.min(box.w / 360, box.h / 150), L = box.l + (box.w - 360 * s) / 2, T = box.t + (box.h - 150 * s) / 2;
@@ -86,7 +90,7 @@ const LAY = {
     spare(i);
   },
   late() {
-    const names = phone ? ["G", "A/G", "A", "A/R", "R"] : ["Green", "Amber/Green", "Amber", "Amber/Red", "Red"], edge = phone ? 50 : 104, w = (box.w - edge) / 5, lo = -1500, hi = 3700, Y = v => box.t + (hi - v) / (hi - lo) * (box.h - 40);
+    const edge = phone ? 50 : 104, w = (box.w - edge) / 5, names = w < 105 ? ["G", "A/G", "A", "A/R", "R"] : ["Green", "Amber/Green", "Amber", "Amber/Red", "Red"], lo = -1500, hi = 3700, Y = v => box.t + (hi - v) / (hi - lo) * (box.h - 40);
     data.slips.forEach(([rate, days], i) => {
       const spread = (((i * .754877) % 1) - .5) * w * .72;
       put(i, box.l + edge + (rate - .5) * w + spread, Y(days) + (((i * .569840) % 1) - .5) * 5, phone ? 1.9 : 3, RAG[rate]);
@@ -266,7 +270,7 @@ function frame() {
   for (const [c, p] of paths) { g.fillStyle = c; g.fill(p); }
   if (labels.length && noise < .3) {
     g.globalAlpha = 1 - noise / .3; g.fillStyle = INK;
-    for (const [t, X, Y, wt, al] of labels) { g.font = `${wt} ${phone ? 14 : 18}px Anek, sans-serif`; g.textAlign = al || "left"; g.fillText(t, X, Y); }
+    for (const [t, X, Y, wt, al] of labels) { g.font = `${wt} ${phone && !tall ? 14 : 18}px Anek, sans-serif`; g.textAlign = al || "left"; g.fillText(t, X, Y); }
     g.globalAlpha = 1;
   }
 }
@@ -274,9 +278,12 @@ function frame() {
 const seen = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return;
   document.body.style.setProperty("--bg", e.target.dataset.bg);
+  if (!e.target.dataset.scene) return;
   if (here !== e.target) {
-    const jump = here.getBoundingClientRect().top - e.target.getBoundingClientRect().top;   // same spot on screen, new section
-    for (let i = 0; i < N; i++) y[i] += jump;
+    const jump = here.getBoundingClientRect().top - e.target.getBoundingClientRect().top;
+    for (let i = 0; i < N; i++)
+      if (phone) { x[i] = box.l + Math.random() * box.w; y[i] = box.t + Math.random() * box.h; vx[i] = vy[i] = r[i] = 0; }   // start as noise inside the new picture, never fly over the words
+      else y[i] += jump;                                                                                                       // same spot on screen, new section
     here = e.target; word = ""; clearTimeout(back); $("#word").value = "";
     if (scene === "word") scene = "";
     if (here.id === "kap" && !$("#steps").children.length) travel();
@@ -284,5 +291,5 @@ const seen = new IntersectionObserver(es => es.forEach(e => {
   if (scene !== e.target.dataset.scene) go(e.target.dataset.scene);
 }), { rootMargin: "-49% 0px -50% 0px" });
 resize(); addEventListener("resize", resize); still.addEventListener("change", lay);
-document.querySelectorAll("[data-scene]").forEach(s => seen.observe(s));
+document.querySelectorAll("[data-bg]").forEach(s => seen.observe(s));
 frame();

@@ -26,7 +26,7 @@ p{margin-top:18px;text-wrap:pretty}
 #hello p{font-size:clamp(20px,1.7vw,25px);line-height:1.3;max-width:34ch;margin:0;font-weight:550}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .knobs{display:grid;gap:12px;margin-top:24px}
-.knobs label{display:grid;grid-template-columns:8.5em 1fr 2.6em;gap:12px;align-items:center;font-weight:650}
+.knobs label{display:grid;grid-template-columns:4.5em 1fr 2.6em;gap:12px;align-items:center;font-weight:650}
 .knobs input{accent-color:var(--ink);width:100%;height:28px;margin:0}
 .knobs output{font-variant-numeric:tabular-nums;text-align:right}
 .go span{font-weight:450;margin-left:.7em}
@@ -65,7 +65,10 @@ pre{background:var(--ink);color:#fff;padding:20px 22px;overflow:auto;font:15px/1
 .touch{display:none}
 @media (hover:none){.mouse{display:none}.touch{display:inline}}
 #word::placeholder{color:var(--ink);opacity:.6}
-@media (max-width:820px){
+@media (max-width:900px){section>div{max-width:42vw}}
+@media (max-height:480px){section{padding-block:60px 36px}#bye .mail{font-size:64px;margin-top:10px}#word{width:7em}}
+/* picture above the words. hush.js makes the same test */
+@media (max-width:600px),(max-width:1100px) and (orientation:portrait){
  p{margin-top:12px}
  body{font-size:18px}
  html{scroll-snap-type:none}
@@ -78,4 +81,10 @@ pre{background:var(--ink);color:#fff;padding:20px 22px;overflow:auto;font:15px/1
  #rest li h3{align-self:end}
  #rest li p{grid-column:2;align-self:start}
  section>div,#bye>div{max-width:none}
+}
+@media (min-width:600px) and (max-width:1100px) and (min-height:900px) and (orientation:portrait){
+ body,#hello p{font-size:22px}
+ h2{font-size:64px}
+ section{padding-top:calc(45svh + 110px)}
+ section>div{max-width:680px}
 }
