@@ -27,13 +27,20 @@ p{margin-top:18px;text-wrap:pretty}
 .knobs label{display:grid;grid-template-columns:8.5em 1fr 2.6em;gap:12px;align-items:center;font-weight:650}
 .knobs input{accent-color:var(--ink);width:100%;height:28px;margin:0}
 .knobs output{font-variant-numeric:tabular-nums;text-align:right}
-#rest{align-content:start;background:var(--ink);color:#fff;min-height:auto;padding-block:clamp(72px,9vw,130px);pointer-events:auto}
+#rest{align-content:start;background:var(--ink);color:#fff;padding:84px 0 40px;overflow:clip;pointer-events:auto}
 #rest>div{max-width:none}
-#rest :focus-visible{outline-color:#fff}
-#rest dl{margin-top:44px;border-top:2px solid #fff}
-#rest dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:8px 48px;padding:20px 0 18px;border-bottom:2px solid #fff}
-#rest dt{font-stretch:80%;font-weight:750;font-size:clamp(25px,2.4vw,36px);line-height:1.05}
-#rest dd{margin:0;max-width:60ch}
+#rest h2{padding-inline:var(--gut)}
+#pile{list-style:none;padding:40px var(--gut) 0;display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+#pile li{--r:140px;position:relative;width:calc(2*var(--r));height:calc(2*var(--r));display:grid;place-items:center;text-align:center;color:var(--ink);font-size:max(15px,calc(var(--r)*.112));line-height:1.22;border-radius:50%}
+#pile svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#pile li>div{position:relative;width:72%}
+#pile h3{font-stretch:75%;font-weight:800;font-size:1.65em;line-height:.95;text-wrap:balance}
+#pile p{margin-top:.4em;font-weight:550;text-wrap:balance}
+#pile .mouth>div{top:9%}
+#pile.live{display:block;position:absolute;inset:0;padding:0}
+#pile.live li{position:absolute;left:0;top:0;will-change:transform;user-select:none;-webkit-user-select:none;cursor:grab;touch-action:pan-y}
+#pile.live li.held{cursor:grabbing;z-index:2}
+.top{transition:opacity .2s,visibility .2s}.top.away{opacity:0;visibility:hidden}
 #bye>div{max-width:min(90vw,700px)}
 #bye .mail{font-stretch:75%;font-weight:800;font-size:clamp(27px,4.4vw,66px);line-height:1;overflow-wrap:anywhere}
 #bye{align-content:end}
@@ -53,6 +60,5 @@ pre{background:var(--ink);color:#fff;padding:20px 22px;overflow:auto;font:15px/1
  body{font-size:18px}
  section{align-content:end;padding-bottom:36px}
  section>div,#bye>div{max-width:none}
- #rest dl>div{grid-template-columns:1fr}
  .top nav{display:none}
 }

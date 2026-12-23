@@ -1,6 +1,6 @@
 // Every dot is a real record. Noise pushes dots off their place; quiet lets them return.
 const $ = s => document.querySelector(s), cv = $("#dots"), g = cv.getContext("2d"), tip = $("#tip");
-const still = matchMedia("(prefers-reduced-motion:reduce)");
+const rest = $("#rest"), still = matchMedia("(prefers-reduced-motion:reduce)");
 const data = await fetch("data.json").then(r => r.json());
 await document.fonts.load('800 100px Anek', "Shreyash").catch(() => {});
 
@@ -170,6 +170,7 @@ function go(name) { scene = name; if (!still.matches && name !== "word") noise =
 function frame() {
   requestAnimationFrame(frame);
   if (document.hidden) return;
+  const q = rest.getBoundingClientRect(); if (q.top <= 0 && q.bottom >= H) return;   // nothing to see behind the pile
   if (ear) listen(); else noise *= .965;
   if (noise < .004) noise = 0;
   if (scene === "pid" && !(still.matches && pid.t > 9)) pidStep();
