@@ -1,6 +1,0 @@
-duckdb>=1.1
-numpy
-pandas
-requests
-scikit-learn
-pytest
