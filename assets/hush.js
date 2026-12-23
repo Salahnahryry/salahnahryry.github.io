@@ -49,7 +49,10 @@ const LAY = {
   name() { const w = W - 2 * Math.max(20, Math.min(64, W * .04)); letters(["Shreyash", "Mundhe"], { l: (W - w) / 2, t: phone ? 90 : 70, w, h: H - (phone ? 300 : 210) }, phone); },
   about() { FIG[fig](); },
   kap() { letters([number], box, true); },
-  word() { const l = Math.max(20, Math.min(64, W * .04)); letters([word.trim() || "say hi"], { l, t: 80, w: W - 2 * l, h: H * (phone ? .4 : .52) }); },
+  word() {                                                      // fill the space above the text, tails of y and g included
+    const l = Math.max(20, Math.min(64, W * .04)), t = 80, floor = here.querySelector("div").getBoundingClientRect().top - here.getBoundingClientRect().top;
+    letters([word.trim() || "say hi"], { l, t, w: W - 2 * l, h: Math.max(60, Math.min(H * .52, (floor - t - 24) / 1.14)) });
+  },
   quakes() {
     const s = Math.min(box.w / 360, box.h / 150), L = box.l + (box.w - 360 * s) / 2, T = box.t + (box.h - 150 * s) / 2;
     data.quakes.forEach(([lon, lat, a, b], i) => {
@@ -106,7 +109,7 @@ const FIG = {
       put(v - 1, box.l + box.w / 2 + X * s, box.t + h / 2 + Y * s, s * (no[v] ? .13 : .47), INK);
       X += dx; Y += dy; if (!--left) { [dx, dy] = [dy, -dx]; if (++turns % 2 === 0) run++; left = run; }
     }
-    spare(n); caption("Every number, counted outwards in a spiral", "Big dots are primes. Why do they line up?");
+    spare(n); caption("Counting outwards in a spiral", "Big dots are primes. See the diagonals?");
   },
   rule() {                                                      // Rule 90: a cell is on when exactly one of the two above it is
     const rows = phone ? 64 : 128, h = box.h - 50, s = Math.min(box.w / (2 * rows), h / rows); let row = [1], i = 0;
@@ -114,14 +117,14 @@ const FIG = {
       row.forEach((on, k) => { if (on) put(i++, box.l + box.w / 2 + (2 * k - q) * s, box.t + h - (rows - q - .5) * s, s * .86); });
       row = Array.from({ length: q + 2 }, (_, k) => (row[k - 1] || 0) ^ (row[k] || 0));
     }
-    spare(i); caption("One rule: a dot, if exactly one above it is a dot", "That's all it takes to get triangles inside triangles.");
+    spare(i); caption("Draw a dot if exactly one above it is a dot", "Keep going and you get this.");
   },
   bell() {
     const bins = phone ? 25 : 33, w = box.w / bins, h = box.h - 50, count = new Array(bins).fill(0), at = [];
     for (let i = 0; i < N; i++) { const b = Math.max(0, Math.min(bins - 1, Math.floor((luck[i] + 3.4) / 6.8 * bins))); at.push([b, count[b]++]); }
     const most = Math.max(...count), cols = Math.max(2, Math.round(w * .9 / Math.sqrt(w * .9 * h / most))), s = Math.min(w * .9 / cols, h / Math.ceil(most / cols));
     at.forEach(([b, q], i) => put(i, box.l + b * w + (q % cols + .5) * s, box.t + h - (Math.floor(q / cols) + .5) * s, s * .42));
-    caption(`${N.toLocaleString("en-IN")} random numbers`, "One is a guess. Together they always make this shape.");
+    caption(`${N.toLocaleString("en-IN")} random numbers`, "One tells you nothing. A lot of them look like this.");
   },
 };
 document.querySelectorAll("[data-fig]").forEach(b => {
@@ -137,7 +140,7 @@ function travel(e) {
   const v = $("#digits").value, list = $("#steps"); list.textContent = "";
   const say = (t, strong) => { const li = document.createElement("li"); li.append(t); if (strong) { const b = document.createElement("b"); b.textContent = strong; li.append(b); } list.append(li); };
   if (!/^\d{4}$/.test(v)) return say("Four digits, please.");
-  if (new Set(v).size === 1) return say("All the same digit gives 0. That's the one way out, so it's not allowed.");
+  if (new Set(v).size === 1) return say("Those just give 0. Try different digits.");
   const steps = road(v); let i = 0;
   const show = n => { number = n; if (scene === "kap") { lay(); } };
   if (!steps.length) { show(v); return say("You started there. ", "6174"); }
